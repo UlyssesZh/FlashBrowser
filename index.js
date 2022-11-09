@@ -29,11 +29,11 @@ switch (process.platform) {
 			case 'ia32':
 				fiae('win32');
 			case 'x32':
-				pluginName = 'flashver/pepflashplayer32.dll';
+				pluginName = 'flashver/pepflashplayer32.dll'
 				console.log("ran!");
 				break
 			case 'x64':
-				pluginName = 'flashver/pepflashplayer64.dll';
+				pluginName = 'flashver/pepflashplayer64.dll'
 				console.log("ran!");
 				break
 		}
@@ -41,9 +41,8 @@ switch (process.platform) {
 	case 'linux':
 		switch (process.arch) {
 			case 'ia32':
-				fiae('linux');
 			case 'x32':
-				pluginName = 'flashver/libpepflashplayer.so'; // added and tested :D
+				pluginName = 'flashver/libpepflashplayer.so'; 
 				break
 			case 'x64':
 				pluginName = 'flashver/libpepflashplayer.so';
@@ -296,7 +295,7 @@ app.on('ready',   () => {
 	var {fetch} = require('cross-fetch');
 	ElectronBlocker.fromPrebuiltAdsAndTracking(fetch).then((blocker)=>{	
 		blocker.enableBlockingInSession(mainWindow.webContents.session);
-		console.log(`[LOG] AdBlocker enabled for session ${mainWindow.webContents.session}`);
+		//console.log("--AddBlcoker started" + mainWindow.webContents.session);
 	});
 
 
@@ -377,7 +376,38 @@ app.on('window-all-closed', () => {
         app.quit();
     //}
 });
+/*
+const {autoUpdater} = require("electron-updater");
 
+ autoUpdater.on('checking-for-update', () => {
+    sendWindow('checking-for-update', '');
+});
+
+autoUpdater.on('update-available', () => {
+    sendWindow('update-available', '');
+});
+
+autoUpdater.on('update-not-available', () => {
+    sendWindow('update-not-available', '');
+});
+
+autoUpdater.on('error', (err) => {
+    sendWindow('error', 'Error: ' + err);
+});
+
+autoUpdater.on('download-progress', (d) => {
+    sendWindow('download-progress', {
+        speed: d.bytesPerSecond,
+        percent: d.percent,
+        transferred: d.transferred,
+        total: d.total
+    });
+});
+
+autoUpdater.on('update-downloaded', () => {
+    sendWindow('update-downloaded', 'Update downloaded');
+    autoUpdater.quitAndInstall();
+});
 
 
 
